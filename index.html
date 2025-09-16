@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Order</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #fafafa; }
+    .card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; width: 320px; background: #fff; }
+    img { width: 100%; border-radius: 10px; }
+    .price { font-size: 20px; font-weight: bold; color: green; }
+    button { background: green; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; width: 100%; }
+    button:hover { background: darkgreen; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- ใช้รูปที่คุณอัปโหลด -->
+
+  <img src="AF8A75BA-6021-491B-B554-378811537570.jpeg" alt="Sashimi" width="300">
+
+  
+  <h2>Japan Hainanese Sashimi</h2>
+  <p>Japanese food</p>
+
+  <label>Quantity: 
+    <input type="number" id="qty" value="1" min="1">
+  </label>
+  
+  <p class="price" id="price">$39.99</p>
+
+  <h4>Sauce</h4>
+  <label><input type="radio" name="sauce" value="Teriyaki" checked> Teriyaki ($0)</label><br>
+  <label><input type="radio" name="sauce" value="Yakiniku"> Yakiniku ($0)</label>
+
+  <h4>Add a Topping?</h4>
+  <label><input type="checkbox" id="topping" value="2"> Extra Topping (+$2)</label>
+
+  <br><br>
+  <button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<script>
+  const basePrice = 39.99;
+
+  function calculatePrice() {
+    let qty = parseInt(document.getElementById('qty').value);
+    let topping = document.getElementById('topping').checked ? 2 : 0;
+    let total = (basePrice + topping) * qty;
+    document.getElementById('price').innerText = "$" + total.toFixed(2);
+    return total;
+  }
+
+  document.getElementById('qty').addEventListener('input', calculatePrice);
+  document.getElementById('topping').addEventListener('change', calculatePrice);
+
+  function addToCart() {
+    let total = calculatePrice();
+    alert("Added to cart! Total: $" + total.toFixed(2));
+  }
+</script>
+
+</body>
+</html>
