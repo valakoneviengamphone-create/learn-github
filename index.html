@@ -4,61 +4,97 @@
   <meta charset="UTF-8">
   <title>Food Order</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; background: #fafafa; }
-    .card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; width: 320px; background: #fff; }
-    img { width: 100%; border-radius: 10px; }
-    .price { font-size: 20px; font-weight: bold; color: green; }
-    button { background: green; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; width: 100%; }
-    button:hover { background: darkgreen; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      border-bottom: 1px solid #ddd;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .price {
+      color: green;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .options {
+      margin: 10px 0;
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: green;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-<div class="card">
-  <!-- ใช้รูปที่คุณอัปโหลด -->
+  <div class="card">
+    <!-- รูปภาพอาหาร -->
+    <img src="AF8A75BA-6021-491B-B554-378811537570.jpeg" alt="Japan Hainanese Sashimi">
 
-  <img src="AF8A75BA-6021-491B-B554-378811537570.jpeg" alt="Sashimi" width="300">
+    <div class="card-content">
+      <h2>Japan Hainanese Sashimi</h2>
+      <p class="price" id="price">$39.99</p>
 
-  
-  <h2>Japan Hainanese Sashimi</h2>
-  <p>Japanese food</p>
+      <!-- Sauce -->
+      <div class="options">
+        <h3>Sauce</h3>
+        <label><input type="radio" name="sauce" value="Teriyaki" checked> Teriyaki ($0)</label>
+        <label><input type="radio" name="sauce" value="Yakiniku"> Yakiniku ($0)</label>
+      </div>
 
-  <label>Quantity: 
-    <input type="number" id="qty" value="1" min="1">
-  </label>
-  
-  <p class="price" id="price">$39.99</p>
+      <!-- Topping -->
+      <div class="options">
+        <h3>Add a Topping?</h3>
+        <label><input type="checkbox" value="2" class="topping"> Omelet ($2)</label>
+        <label><input type="checkbox" value="3" class="topping"> Sausage ($3)</label>
+        <label><input type="checkbox" value="5" class="topping"> Cheese ($5)</label>
+      </div>
 
-  <h4>Sauce</h4>
-  <label><input type="radio" name="sauce" value="Teriyaki" checked> Teriyaki ($0)</label><br>
-  <label><input type="radio" name="sauce" value="Yakiniku"> Yakiniku ($0)</label>
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
 
-  <h4>Add a Topping?</h4>
-  <label><input type="checkbox" id="topping" value="2"> Extra Topping (+$2)</label>
+  <script>
+    let basePrice = 39.99;
 
-  <br><br>
-  <button onclick="addToCart()">Add to Cart</button>
-</div>
-
-<script>
-  const basePrice = 39.99;
-
-  function calculatePrice() {
-    let qty = parseInt(document.getElementById('qty').value);
-    let topping = document.getElementById('topping').checked ? 2 : 0;
-    let total = (basePrice + topping) * qty;
-    document.getElementById('price').innerText = "$" + total.toFixed(2);
-    return total;
-  }
-
-  document.getElementById('qty').addEventListener('input', calculatePrice);
-  document.getElementById('topping').addEventListener('change', calculatePrice);
-
-  function addToCart() {
-    let total = calculatePrice();
-    alert("Added to cart! Total: $" + total.toFixed(2));
-  }
-</script>
+    function addToCart() {
+      let toppings = document.querySelectorAll('.topping:checked');
+      let total = basePrice;
+      toppings.forEach(t => {
+        total += parseFloat(t.value);
+      });
+      alert("Added to cart! Total: $" + total.toFixed(2));
+      document.getElementById("price").innerText = "$" + total.toFixed(2);
+    }
+  </script>
 
 </body>
 </html>
