@@ -51,6 +51,22 @@
       border-radius: 5px;
       cursor: pointer;
     }
+    .quantity {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .quantity button {
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .quantity span {
+      margin: 0 10px;
+      font-size: 18px;
+    }
   </style>
 </head>
 <body>
@@ -61,6 +77,14 @@
 
     <div class="card-content">
       <h2>Japan Hainanese Sashimi</h2>
+
+      <!-- จำนวนอาหาร -->
+      <div class="quantity">
+        <button onclick="changeQty(-1)">-</button>
+        <span id="qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+
       <p class="price" id="price">$39.99</p>
 
       <!-- Sauce -->
@@ -84,15 +108,35 @@
 
   <script>
     let basePrice = 39.99;
+    let qty = 1;
 
-    function addToCart() {
+    function updatePrice() {
       let toppings = document.querySelectorAll('.topping:checked');
       let total = basePrice;
       toppings.forEach(t => {
         total += parseFloat(t.value);
       });
-      alert("Added to cart! Total: $" + total.toFixed(2));
+      total = total * qty;
       document.getElementById("price").innerText = "$" + total.toFixed(2);
+      return total;
+    }
+
+    // อัปเดตราคาทันทีเมื่อเลือก topping
+    document.querySelectorAll('.topping').forEach(chk => {
+      chk.addEventListener("change", updatePrice);
+    });
+
+    // เปลี่ยนจำนวนอาหาร
+    function changeQty(num) {
+      qty += num;
+      if (qty < 1) qty = 1; // ห้ามน้อยกว่า 1
+      document.getElementById("qty").innerText = qty;
+      updatePrice();
+    }
+
+    function addToCart() {
+      let total = updatePrice();
+      alert("Added " + qty + " item(s) to cart! Total: $" + total.toFixed(2));
     }
   </script>
 
